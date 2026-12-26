@@ -16,14 +16,14 @@ These files contain results from the paper:
 - `soc_iwa_weights.csv`: IWA weights for each SOC code based on O*NET relevance and importance.
 - `soc_to_iwas.csv`: Mapping of SOC codes to associated IWAs.
 - `physical_tasks.csv`: Classification of which O*NET tasks are physical.
-- `soc_iwa_weights_nonphysical.csv`: Same as `soc_iwa_weights`, but only counting nonphysical tasks.
+- `soc_iwa_nonphysical_weights.csv`: Same as `soc_iwa_weights`, but only counting nonphysical tasks.
 
 In brief, the IWA-level metrics are:
 - `share_{user,ai}`: the fraction of conversations mapping to each IWA (as a user goal or AI action, reported separately). If a conversation matches multiple IWAs, it is divided equally among them so that the sum of activity shares across IWAs is 1. 
-- `completion_{user,ai}`: the fraction of conversations mapping to an IWA (as a user goal or AI action) where our completion classfiier indicates that the LLM completed the user’s goal. 
+- `completion_{user,ai}`: the fraction of conversations mapping to an IWA (as a user goal or AI action) where our completion classifier indicates that the LLM completed the user’s goal. 
 - `impact_scope_{user,ai}`: the fraction of conversations mapping to an IWA (as a user goal or AI action) where the classified scope of impact is moderate or higher.
 - `feedback_positive_fraction_{user,ai}`: of all thumbs reactions in Copilot-Thumbs on conversations mapping to an IWA (as a user goal or AI action), the fraction where the reaction was a thumbs up.
-- `completion_x_scope_x_coverage_{user,ai}`: for convenience, the product of completion, impact scope, and the indicator `1[share > 0.0005]`. The weighted sum of the user column using the weights in `soc_iwa_weights` yields the user-side AI applicability score (`soc_iwa_weights_nonphysical` for AI-side). The two sides are averaged together to compute the final AI applicability scores reported in `ai_applicability_scores.csv`.
+- `completion_x_scope_x_coverage_{user,ai}`: for convenience, the product of completion, impact scope, and the indicator `1[share > 0.0005]`. The weighted sum of the user column using the weights in `soc_iwa_weights` yields the user-side AI applicability score (`soc_iwa_nonphysical_weights` for AI-side). The two sides are averaged together to compute the final AI applicability scores reported in `ai_applicability_scores.csv`.
 
 The SOC-code-level metrics are:
 - `completion_{user,ai}`, `impact_scope_{user,ai}`, `feedback_positive_fraction_{user,ai}`: same as above, aggregated to SOC occupations according to IWA weights
@@ -31,7 +31,7 @@ The SOC-code-level metrics are:
 - `ai_applicability_score_user`: AI applicability scores computed only from the user goal metrics
 - `ai_applicability_score_ai_nonphysical`: AI applicability scores computed only from the AI action metrics, and using nonphysical tasks only
 
-> *Weighting note:* SOC-code-aggregated coverage, completion, impact scope, and positive-feedback fractions use the `soc_iwa_weights.csv` weights on both the user-goal and AI-action sides. Only `ai_applicability_score_ai_nonphysical` and `ai_applicability_score` use `soc_iwa_weights_nonphysical.csv`.
+> *Weighting note:* SOC-code-aggregated coverage, completion, impact scope, and positive-feedback fractions use the `soc_iwa_weights.csv` weights on both the user-goal and AI-action sides. Only `ai_applicability_score_ai_nonphysical` and `ai_applicability_score` use `soc_iwa_nonphysical_weights.csv`.
 
 ### Missing data
 O\*NET does not include task data for all occupations. We omit all military occupations (SOC codes 55-xxxx), as they have no task data in O\*NET. We also omit 74 SOC codes mapping to O*NET occupations for which there is no task data.
